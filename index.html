@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#140e18">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Para mi niña 🤎</title>
+
+  <!-- Metadatos para vista previa bonita al compartir por WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Para mi niña 🤎">
+  <meta property="og:description" content="Tengo algo pequeño pero de corazón para decirte...">
+
+  <!-- Tipografías editoriales cálidas con fallbacks del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-top: #140e18;
+      --bg-mid: #24172b;
+      --bg-bot: #362038;
+      --card-bg: #fff8f4;
+      --card-border: rgba(246, 180, 190, 0.45);
+      --ink-dark: #2c1d27;
+      --ink-muted: #6f5364;
+      --rose-accent: #df6577;
+      --rose-deep: #b84255;
+      --rose-soft: #f6b4be;
+      --gold-warm: #eab875;
+      --gold-glow: rgba(234, 184, 117, 0.55);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: #fdf6f8;
+      background: linear-gradient(168deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Resplandor ambiental suave */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(223, 101, 119, 0.14), transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(234, 184, 117, 0.12), transparent 48%);
+      z-index: 0;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior flotante (visible desde la etapa 2) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: rgba(25, 16, 31, 0.68);
+      border: 1px solid rgba(246, 180, 190, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .top-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 180, 190, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(253, 246, 248, 0.55);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .step-dot.unlocked {
+      cursor: pointer;
+      color: #fdf6f8;
+      border-color: rgba(246, 180, 190, 0.65);
+      background: rgba(223, 101, 119, 0.22);
+    }
+
+    .step-dot.active {
+      background: linear-gradient(135deg, var(--rose-accent), var(--gold-warm));
+      color: #1c101b;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(223, 101, 119, 0.55);
+      transform: scale(1.07);
+    }
+
+    .audio-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 184, 117, 0.35);
+      background: rgba(234, 184, 117, 0.12);
+      color: #fcebd1;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Etapas */
+    .stage-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stage {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .stage.active {
+      display: flex;
+      flex-direction: column;
+      animation: stageIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stageIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Botones principales */
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #df6577 0%, #c94e63 55%, #de8f72 100%);
+      color: #fff9f9;
+      box-shadow: 0 10px 26px rgba(223, 101, 119, 0.38);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 30px rgba(223, 101, 119, 0.5);
+    }
+
+    .btn-soft {
+      background: rgba(255, 248, 244, 0.1);
+      color: #f9dfe4;
+      border: 1px solid rgba(246, 180, 190, 0.35);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25b865 0%, #179c52 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(37, 184, 101, 0.32);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1.5px solid rgba(111, 83, 100, 0.28);
+    }
+
+    /* ================= ETAPA 1: EL SOBRE ================= */
+    .stage-envelope {
+      align-items: center;
+      text-align: center;
+      padding: 16px 4px;
+    }
+
+    .whisper-top {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.35;
+      color: #fae6ea;
+      margin: 0 0 28px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: 292px;
+      height: 204px;
+      margin: 12px auto 26px;
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .envelope-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 26px;
+      background: radial-gradient(circle, rgba(223, 101, 119, 0.28) 0%, transparent 72%);
+      filter: blur(12px);
+      z-index: 0;
+      animation: softBreath 3.6s ease-in-out infinite;
+    }
+
+    @keyframes softBreath {
+
+      0%,
+      100% {
+        opacity: 0.65;
+        transform: scale(0.98);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(170deg, #f3dfd7 0%, #e7cbc2 100%);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(8, 4, 12, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .envelope-letter-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 164px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 18px 16px;
+      color: var(--ink-dark);
+      box-shadow: 0 4px 16px rgba(44, 29, 39, 0.14);
+      transform: translateY(0);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border-top: 3px solid var(--rose-soft);
+    }
+
+    .envelope-letter-preview span {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+
+    .envelope-letter-preview small {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      z-index: 4;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.65s cubic-bezier(0.32, 0.08, 0.24, 1);
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 224, 228, 0.45);
+      background: radial-gradient(circle at 32% 30%, #ef7b8d 0%, #c64359 62%, #8e283b 100%);
+      box-shadow: 0 8px 20px rgba(38, 10, 20, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.35);
+      color: #fff6f7;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      cursor: pointer;
+      animation: sealBeat 1.9s ease-in-out infinite;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+    }
+
+    @keyframes sealBeat {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      18% {
+        transform: translate(-50%, -50%) scale(1.09);
+      }
+
+      34% {
+        transform: translate(-50%, -50%) scale(0.99);
+      }
+
+      52% {
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+    }
+
+    .envelope-scene.opening .wax-seal {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.25);
+      opacity: 0;
+    }
+
+    .envelope-scene.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-scene.opening .envelope-letter-preview {
+      transform: translateY(-76px);
+    }
+
+    .tap-hint {
+      font-size: 15px;
+      font-weight: 500;
+      color: #f6d9de;
+      margin: 6px 0 0;
+      opacity: 0.92;
+    }
+
+    /* ================= ETAPA 2: LA CARTA ================= */
+    .paper-card {
+      background: var(--card-bg);
+      color: var(--ink-dark);
+      border-radius: 22px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 20px 50px rgba(8, 3, 12, 0.45);
+      border: 1px solid var(--card-border);
+      position: relative;
+    }
+
+    .paper-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 15px;
+      border: 1px dashed rgba(223, 101, 119, 0.25);
+      pointer-events: none;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .letter-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--rose-accent);
+      background: rgba(223, 101, 119, 0.1);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .letter-paragraph {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-dark);
+      display: none;
+    }
+
+    .letter-paragraph.revealed {
+      display: block;
+      animation: fadeParagraph 0.55s ease forwards;
+    }
+
+    @keyframes fadeParagraph {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-signature {
+      display: none;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(223, 101, 119, 0.22);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      text-align: right;
+    }
+
+    .letter-signature.revealed {
+      display: block;
+      animation: fadeParagraph 0.55s ease forwards;
+    }
+
+    .letter-actions {
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ================= ETAPA 3: CONSTELACIÓN ================= */
+    .night-panel {
+      background: rgba(22, 14, 29, 0.72);
+      border: 1px solid rgba(246, 180, 190, 0.24);
+      border-radius: 24px;
+      padding: 22px 18px 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(7, 3, 10, 0.45);
+    }
+
+    .stage-heading {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .stage-heading h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: #fff4f6;
+    }
+
+    .stage-heading p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(250, 226, 232, 0.8);
+      line-height: 1.45;
+    }
+
+    .star-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(234, 184, 117, 0.15);
+      border: 1px solid rgba(234, 184, 117, 0.35);
+      color: #fde3bc;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .constellation-box {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 1 / 1;
+      margin: 12px auto 14px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(223, 101, 119, 0.14), rgba(14, 8, 20, 0.65) 72%),
+        linear-gradient(180deg, rgba(20, 12, 28, 0.8), rgba(32, 18, 40, 0.9));
+      border: 1px solid rgba(246, 180, 190, 0.18);
+      overflow: hidden;
+    }
+
+    .constellation-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .constellation-line {
+      stroke: url(#lineGrad);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      fill: none;
+      opacity: 0;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      transition: stroke-dashoffset 0.7s ease, opacity 0.4s ease;
+    }
+
+    .constellation-line.drawn {
+      opacity: 0.88;
+      stroke-dashoffset: 0;
+    }
+
+    .heart-outline {
+      fill: rgba(223, 101, 119, 0);
+      stroke: rgba(246, 180, 190, 0);
+      stroke-width: 2;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.3s ease, stroke 0.5s ease, fill 1.1s ease 0.4s;
+    }
+
+    .heart-outline.complete {
+      stroke: rgba(246, 180, 190, 0.85);
+      fill: rgba(223, 101, 119, 0.14);
+      stroke-dashoffset: 0;
+    }
+
+    .star-node {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      transform: translate(-50%, -50%);
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .star-core {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 240, 224, 0.32);
+      border: 1.5px solid rgba(234, 184, 117, 0.72);
+      box-shadow: 0 0 12px rgba(234, 184, 117, 0.35);
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: starPulse 2.2s ease-in-out infinite;
+    }
+
+    .star-node:nth-child(even) .star-core {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes starPulse {
+
+      0%,
+      100% {
+        transform: scale(0.95);
+        opacity: 0.75;
+      }
+
+      50% {
+        transform: scale(1.18);
+        opacity: 1;
+      }
+    }
+
+    .star-node.lit .star-core {
+      animation: none;
+      width: 22px;
+      height: 22px;
+      background: radial-gradient(circle, #fff8dc 0%, var(--gold-warm) 55%, var(--rose-accent) 100%);
+      border-color: #fff6e6;
+      box-shadow: 0 0 18px rgba(234, 184, 117, 0.95), 0 0 32px rgba(223, 101, 119, 0.65);
+      transform: scale(1.1);
+    }
+
+    .star-node.selected .star-core {
+      transform: scale(1.26);
+    }
+
+    .star-spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fde2b8;
+      pointer-events: none;
+      z-index: 4;
+      animation: sparkFly 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.2);
+      }
+    }
+
+    .star-message-card {
+      min-height: 86px;
+      background: rgba(255, 248, 244, 0.96);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(8, 3, 12, 0.28);
+      border: 1px solid var(--card-border);
+      margin-bottom: 14px;
+    }
+
+    .star-message-card.empty {
+      background: rgba(255, 248, 244, 0.08);
+      color: rgba(253, 246, 248, 0.72);
+      border-color: rgba(246, 180, 190, 0.22);
+      font-style: italic;
+    }
+
+    /* ================= ETAPA 4: CUPONERA Y CIERRE ================= */
+    .vouchers-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .vouchers-header h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: #fff5f7;
+    }
+
+    .vouchers-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(250, 226, 232, 0.85);
+      line-height: 1.45;
+    }
+
+    .voucher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+
+    .voucher-ticket {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: var(--card-bg);
+      color: var(--ink-dark);
+      border: 1.5px solid rgba(246, 180, 190, 0.5);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(8, 3, 12, 0.28);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .voucher-ticket:active {
+      transform: scale(0.985);
+    }
+
+    /* Muescas laterales estilo boleto */
+    .voucher-ticket::before,
+    .voucher-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-mid);
+      transform: translateY(-50%);
+    }
+
+    .voucher-ticket::before {
+      left: -8px;
+    }
+
+    .voucher-ticket::after {
+      right: -8px;
+    }
+
+    .voucher-ticket.selected {
+      background: #fff1f3;
+      border-color: var(--rose-accent);
+      box-shadow: 0 10px 26px rgba(223, 101, 119, 0.34);
+    }
+
+    .voucher-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(223, 101, 119, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .voucher-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .voucher-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink-dark);
+      margin-bottom: 2px;
+    }
+
+    .voucher-desc {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .voucher-stamp {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px dashed rgba(111, 83, 100, 0.32);
+      color: var(--ink-muted);
+      transition: all 0.25s ease;
+    }
+
+    .voucher-ticket.selected .voucher-stamp,
+    .custom-voucher-card.selected .voucher-stamp {
+      border-style: solid;
+      border-color: var(--rose-accent);
+      background: var(--rose-accent);
+      color: #ffffff;
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .custom-voucher-card {
+      position: relative;
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--ink-dark);
+      border: 1.5px dashed rgba(223, 101, 119, 0.55);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(8, 3, 12, 0.28);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .custom-voucher-card::before,
+    .custom-voucher-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-mid);
+      transform: translateY(-50%);
+    }
+
+    .custom-voucher-card::before {
+      left: -8px;
+    }
+
+    .custom-voucher-card::after {
+      right: -8px;
+    }
+
+    .custom-voucher-card.selected {
+      background: #fff1f3;
+      border-style: solid;
+      border-color: var(--rose-accent);
+      box-shadow: 0 10px 26px rgba(223, 101, 119, 0.34);
+    }
+
+    .custom-voucher-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .custom-voucher-top label.voucher-title {
+      display: block;
+      cursor: pointer;
+    }
+
+    .custom-voucher-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .custom-voucher-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(111, 83, 100, 0.25);
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .custom-voucher-input:focus {
+      outline: none;
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 0 3px rgba(223, 101, 119, 0.16);
+    }
+
+    .custom-voucher-input::placeholder {
+      color: rgba(111, 83, 100, 0.58);
+      font-size: 13.5px;
+    }
+
+    .custom-voucher-clear {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(111, 83, 100, 0.12);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .peace-box {
+      background: rgba(22, 14, 29, 0.72);
+      border: 1px solid rgba(246, 180, 190, 0.26);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .peace-question {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #fff6f7;
+    }
+
+    .peace-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .final-response-card {
+      display: none;
+      margin-top: 14px;
+      background: var(--card-bg);
+      color: var(--ink-dark);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(8, 3, 12, 0.42);
+      border: 1px solid var(--card-border);
+      animation: stageIn 0.45s ease forwards;
+    }
+
+    .final-response-card.visible {
+      display: block;
+    }
+
+    .final-response-card h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--rose-deep);
+      margin: 0 0 8px;
+    }
+
+    .final-response-card p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-dark);
+    }
+
+    .chosen-summary {
+      background: rgba(223, 101, 119, 0.08);
+      border: 1px dashed rgba(223, 101, 119, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-size: 13px;
+      color: var(--ink-dark);
+    }
+
+    .chosen-summary strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--rose-deep);
+    }
+
+    .chosen-summary ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .secondary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Barra superior flotante -->
+    <header class="top-bar" id="top-bar" aria-label="Navegación de la sorpresa">
+      <div class="step-dots" id="step-dots">
+        <button type="button" class="step-dot unlocked" data-step="1" aria-label="Volver al sobre">1</button>
+        <button type="button" class="step-dot" data-step="2" aria-label="Ir a la carta">2</button>
+        <button type="button" class="step-dot" data-step="3" aria-label="Ir a la constelación">3</button>
+        <button type="button" class="step-dot" data-step="4" aria-label="Ir a los vales">4</button>
+      </div>
+      <button type="button" class="audio-btn" id="audio-toggle" aria-label="Activar o silenciar melodía">
+        <span id="audio-icon">🎵</span>
+        <span id="audio-label">Melodía</span>
+      </button>
+    </header>
+
+    <div class="stage-container">
+      <!-- ETAPA 1: EL SOBRE NOCTURNO -->
+      <section class="stage active stage-envelope" id="stage-1" aria-labelledby="envelope-whisper">
+        <p class="whisper-top" id="envelope-whisper"></p>
+
+        <div class="envelope-scene" id="envelope-scene" role="button" tabindex="0"
+          aria-label="Abrir sobre con sello de corazón">
+          <div class="envelope-glow"></div>
+          <div class="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="envelope-letter-preview">
+              <span id="envelope-preview-title"></span>
+              <small id="envelope-preview-sub"></small>
+            </div>
+
+            <!-- Bolsillo frontal SVG -->
+            <svg class="envelope-pocket" viewBox="0 0 292 204" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 146,108 0,204" fill="#ecd2cb" />
+              <polygon points="292,0 146,108 292,204" fill="#e6c8c0" />
+              <polygon points="0,204 146,96 292,204" fill="#f2dcd5" />
+              <polyline points="0,204 146,96 292,204" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            </svg>
+
+            <!-- Solapa superior animada -->
+            <svg class="envelope-flap" viewBox="0 0 292 118" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 292,0 146,114" fill="#f5e2db" />
+              <polyline points="0,0 146,114 292,0" fill="none" stroke="rgba(201,158,150,0.45)" stroke-width="1.5" />
+            </svg>
+
+            <button type="button" class="wax-seal" id="wax-seal-btn" aria-label="Tocar sello para abrir el sobre">
+              🤎
+            </button>
+          </div>
+        </div>
+
+        <p class="tap-hint" id="envelope-hint"></p>
+      </section>
+
+      <!-- ETAPA 2: LA CARTA PROGRESIVA -->
+      <section class="stage" id="stage-2" aria-labelledby="letter-salutation">
+        <article class="paper-card">
+          <div class="letter-header">
+            <span class="letter-tag">De corazón a corazón</span>
+            <span aria-hidden="true">💌</span>
+          </div>
+
+          <h1 class="letter-salutation" id="letter-salutation"></h1>
+
+          <div class="letter-body" id="letter-body"></div>
+
+          <div class="letter-signature" id="letter-signature"></div>
+
+          <div class="letter-actions">
+            <button type="button" class="btn btn-primary" id="letter-next-btn"></button>
+            <button type="button" class="btn btn-primary hidden" id="to-constellation-btn"></button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ETAPA 3: CONSTELACIÓN DEL CORAZÓN -->
+      <section class="stage" id="stage-3" aria-labelledby="constellation-title">
+        <div class="night-panel">
+          <div class="stage-heading">
+            <h2 id="constellation-title"></h2>
+            <p id="constellation-subtitle"></p>
+            <div class="star-counter-pill" id="star-counter">✨ 0 / 6 estrellitas</div>
+          </div>
+
+          <div class="constellation-box" id="constellation-box">
+            <svg class="constellation-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#eab875" />
+                  <stop offset="100%" stop-color="#f6b4be" />
+                </linearGradient>
+              </defs>
+              <!-- Líneas que conectan el corazón en orden -->
+              <line class="constellation-line" data-seg="0" x1="50" y1="84" x2="18" y2="54" />
+              <line class="constellation-line" data-seg="1" x1="18" y1="54" x2="26" y2="24" />
+              <line class="constellation-line" data-seg="2" x1="26" y1="24" x2="50" y2="36" />
+              <line class="constellation-line" data-seg="3" x1="50" y1="36" x2="74" y2="24" />
+              <line class="constellation-line" data-seg="4" x1="74" y1="24" x2="82" y2="54" />
+              <line class="constellation-line" data-seg="5" x1="82" y1="54" x2="50" y2="84" />
+
+              <!-- Silueta curva del corazón al completar las 6 estrellas -->
+              <path class="heart-outline" id="heart-outline"
+                d="M50 84 C26 68 12 52 16 33 C20 17 39 17 50 35 C61 17 80 17 84 33 C88 52 74 68 50 84 Z" />
+            </svg>
+            <!-- Los botones de las 6 estrellas se generan desde JS -->
+          </div>
+
+          <div class="star-message-card empty" id="star-message-card">
+            Toca cualquier estrellita que titila para encenderla...
+          </div>
+
+          <button type="button" class="btn btn-primary hidden" id="to-vouchers-btn"></button>
+        </div>
+      </section>
+
+      <!-- ETAPA 4: CUPONERA DE PAZ + RESPUESTA -->
+      <section class="stage" id="stage-4" aria-labelledby="vouchers-title">
+        <div class="vouchers-header">
+          <h2 id="vouchers-title"></h2>
+          <p id="vouchers-subtitle"></p>
+        </div>
+
+        <div class="voucher-list" id="voucher-list"></div>
+
+        <div class="custom-voucher-card" id="custom-voucher-card">
+          <div class="custom-voucher-top">
+            <div class="voucher-icon" aria-hidden="true">✍️</div>
+            <div class="voucher-text">
+              <label for="custom-voucher-input" class="voucher-title" id="custom-voucher-label"></label>
+              <div class="voucher-desc" id="custom-voucher-desc"></div>
+            </div>
+            <span class="voucher-stamp" id="custom-voucher-stamp">OPCIONAL</span>
+          </div>
+          <div class="custom-voucher-input-wrap">
+            <input type="text" id="custom-voucher-input" class="custom-voucher-input" maxlength="140"
+              autocomplete="off" />
+            <button type="button" class="custom-voucher-clear hidden" id="custom-voucher-clear"
+              aria-label="Borrar vale escrito">✕</button>
+          </div>
+        </div>
+
+        <div class="peace-box" id="peace-box">
+          <p class="peace-question" id="peace-question"></p>
+          <div class="peace-actions">
+            <button type="button" class="btn btn-primary" id="peace-yes-btn"></button>
+            <button type="button" class="btn btn-soft" id="peace-time-btn"></button>
+          </div>
+        </div>
+
+        <!-- Respuesta: Sí, hablemos -->
+        <div class="final-response-card" id="final-yes-card">
+          <h3 id="final-yes-title"></h3>
+          <p id="final-yes-text"></p>
+          <div class="chosen-summary" id="chosen-summary"></div>
+          <div class="secondary-actions">
+            <a class="btn btn-whatsapp" id="whatsapp-yes-link" href="#" target="_blank" rel="noopener noreferrer">
+              Responderte por WhatsApp 💬
+            </a>
+            <button type="button" class="btn btn-outline-dark" id="copy-yes-msg-btn">
+              Copiar mensaje con emojis 📋
+            </button>
+          </div>
+        </div>
+
+        <!-- Respuesta: Necesito un poquito de tiempo -->
+        <div class="final-response-card" id="final-time-card">
+          <h3 id="final-time-title"></h3>
+          <p id="final-time-text"></p>
+          <div class="secondary-actions">
+            <a class="btn btn-whatsapp" id="whatsapp-time-link" href="#" target="_blank" rel="noopener noreferrer">
+              Avisarte por WhatsApp que ya lo leí 🤎
+            </a>
+            <button type="button" class="btn btn-outline-dark" id="switch-to-yes-btn">
+              Bueno… sí hablemos un ratito 🤎
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN PERSONALIZABLE (edita aquí si quieres cambiar algún detalle)
+    // =========================================================================
+    const CONFIG = {
+      apodo: "mi niña",
+
+      // OPCIONAL: Tu número de WhatsApp con código de país sin "+" (ej: "5215512345678" o "573001234567").
+      // Si lo dejas vacío "", el botón abrirá WhatsApp con el mensaje listo para que ella elija tu chat.
+      whatsappNumero: "",
+
+      sobre: {
+        susurroSuperior: "Sé que hoy ha sido un día muy silencioso...",
+        tituloPreview: "Para mi niña 🤎",
+        subtituloPreview: "Ábrelo cuando estés tranquila",
+        indicacion: "Toca el sello para abrirlo, mi niña 🤎"
+      },
+
+      carta: {
+        saludo: "Para mi niña,",
+        parrafos: [
+          "Hoy el día se me hizo eterno sin hablar contigo, sin saber cómo estabas ni compartir nuestras cositas de siempre. El silencio contigo pesa demasiado.",
+          "Sé que tuvimos una diferencia, pero quería decirte de corazón que ningún malentendido ni ningún orgullo va a ser nunca más importante para mí que tú y la paz entre nosotros.",
+          "No quiero que terminemos el día distanciados. Prefiero mil veces escucharte con calma, entenderte y abrazarte fuerte, porque te extraño muchísimo, mi niña."
+        ],
+        firma: "Siempre a tu lado 🤎",
+        botonSeguir: "Seguir leyendo... 🤎",
+        botonFinal: "Déjame mostrarte algo en el cielo ✨"
+      },
+
+      constelacion: {
+        titulo: "Ilumina las 6 estrellitas",
+        subtitulo: "Cada estrella guarda algo que hoy no te pude decir",
+        frases: [
+          "Hasta en un día difícil, sigues siendo la persona con la que quiero estar.",
+          "Somos un equipo, mi niña, nunca rivales.",
+          "Extraño tu voz, tu risa y contarte cómo va mi día.",
+          "Tu tranquilidad y tu corazón me importan de verdad.",
+          "Prefiero aprender a entendernos mejor cada día.",
+          "Te elijo hoy, en los días soleados y también cuando toca hablar y abrazarnos."
+        ],
+        botonSiguiente: "Tengo una propuesta para ti 💌"
+      },
+
+      vales: {
+        titulo: "Vales para mi novia 🤎",
+        subtitulo: "Toca los que quieras canjear conmigo (puedes elegir uno o todos) O si quieres puedes agregar otro:",
+        items: [
+          {
+            id: "abrazo",
+            icono: "🫂",
+            titulo: "Un abrazo largo y sin prisa",
+            descripcion: "De esos que curan el día entero sin decir una palabra."
+          },
+          {
+            id: "charla",
+            icono: "💬",
+            titulo: "Hablar tranquilos y escucharnos",
+            descripcion: "Con cariño, cero orgullo y toda mi atención para ti."
+          },
+          {
+            id: "antojo",
+            icono: "🍰",
+            titulo: "Tu comida o antojo favorito",
+            descripcion: "Yo invito mientras nos ponemos al día de todo lo de hoy."
+          },
+          {
+            id: "reinicio",
+            icono: "🌙",
+            titulo: "Empezar de nuevo desde ahorita",
+            descripcion: "Dejar atrás el mal rato y volver a ser nosotros."
+          }
+        ],
+        valePersonalizadoTitulo: "¿Quieres pedir tu propio vale?",
+        valePersonalizadoDesc: "Si prefieres otra cosa o quieres sumar uno más, escríbelo aquí:",
+        valePersonalizadoPlaceholder: "Ej: Ir por un helado, ver una peli juntos...",
+        preguntaFinal: "¿Hacemos las paces, mi niña?",
+        botonSi: "Sí, hablemos 🤎",
+        botonTiempo: "Aún necesito un poquito de tiempo 🥺",
+        respuestaSiTitulo: "Gracias por abrir tu corazón 🤎",
+        respuestaSiTexto: "Qué alegría me da leer eso, mi niña. Aquí estoy esperando tu mensajito para escucharte y darte todo mi cariño.",
+        respuestaTiempoTitulo: "Te entiendo por completo 🤎",
+        respuestaTiempoTexto: "Está bien, mi niña 🤎 No quiero presionarte para nada. Tómate el tiempo que necesites; solo quería romper este silencio para recordarte cuánto te amo y que aquí te espero."
+      }
+    };
+
+    // Coordenadas de las 6 estrellas formando un corazón simétrico (%)
+    const STAR_COORDS = [
+      { x: 50, y: 84 },
+      { x: 18, y: 54 },
+      { x: 26, y: 24 },
+      { x: 50, y: 36 },
+      { x: 74, y: 24 },
+      { x: 82, y: 54 }
+    ];
+
+    // =========================================================================
+    // MOTOR DE AUDIO SUAVE (Web Audio API - Cajita de música + campanitas)
+    // =========================================================================
+    class GentleSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.loopTimer = null;
+        this.stepIdx = 0;
+        // Arpegio cálido en Fa mayor7 / Re menor9 (frecuencias en Hz)
+        this.melody = [349.23, 440.0, 523.25, 659.25, 523.25, 440.0, 293.66, 349.23, 440.0, 523.25, 440.0, 349.23];
+        this.starScale = [587.33, 659.25, 698.46, 880.0, 987.77, 1046.5];
+      }
+
+      ensureContext() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => { });
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      playTone(freq, duration = 1.4, volume = 0.032, type = "sine") {
+        if (!this.enabled || !this.ensureContext()) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.04);
+        } catch (err) {
+          // Ignorar silenciosamente si el navegador restringe audio
+        }
+      }
+
+      startMusic() {
+        if (!this.enabled || this.loopTimer) return;
+        if (!this.ensureContext()) return;
+
+        const tick = () => {
+          if (!this.enabled || document.hidden) return;
+          const freq = this.melody[this.stepIdx % this.melody.length];
+          this.playTone(freq, 1.7, 0.028, "sine");
+          this.stepIdx += 1;
+        };
+
+        tick();
+        this.loopTimer = window.setInterval(tick, 920);
+      }
+
+      stopMusic() {
+        if (this.loopTimer) {
+          clearInterval(this.loopTimer);
+          this.loopTimer = null;
+        }
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.startMusic();
+        } else {
+          this.stopMusic();
+        }
+        return this.enabled;
+      }
+
+      playChime(orderIndex) {
+        const idx = Math.max(0, Math.min(this.starScale.length - 1, orderIndex));
+        this.playTone(this.starScale[idx], 1.2, 0.045, "triangle");
+      }
+
+      playCelebration() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          window.setTimeout(() => this.playTone(freq, 1.4, 0.04, "triangle"), i * 110);
+        });
+      }
+    }
+
+    // =========================================================================
+    // LIENZO NOCTURNO (Luciérnagas + lluvia suave de corazones al celebrar)
+    // =========================================================================
+    class SkyCanvas {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d");
+        this.fireflies = [];
+        this.hearts = [];
+        this.width = 0;
+        this.height = 0;
+        this.resize();
+        this.initFireflies();
+        window.addEventListener("resize", () => this.resize());
+        this.animate();
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = this.width * dpr;
+        this.canvas.height = this.height * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      initFireflies() {
+        this.fireflies = Array.from({ length: 34 }, () => ({
+          x: Math.random() * this.width,
+          y: Math.random() * this.height,
+          r: 1.1 + Math.random() * 2.1,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.12 - Math.random() * 0.25,
+          phase: Math.random() * Math.PI * 2,
+          warm: Math.random() > 0.45
+        }));
+      }
+
+      burstHearts(count = 26) {
+        for (let i = 0; i < count; i += 1) {
+          this.hearts.push({
+            x: Math.random() * this.width,
+            y: -20 - Math.random() * 140,
+            size: 8 + Math.random() * 9,
+            vy: 1.1 + Math.random() * 1.4,
+            vx: (Math.random() - 0.5) * 0.8,
+            sway: Math.random() * Math.PI * 2,
+            alpha: 0.78 + Math.random() * 0.22,
+            color: Math.random() > 0.4 ? "#f6b4be" : "#eab875"
+          });
+        }
+      }
+
+      drawHeartShape(x, y, size, color, alpha) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.2, -s * 0.4, -s * 0.6, -s * 1.4, 0, -s * 0.5);
+        ctx.bezierCurveTo(s * 0.6, -s * 1.4, s * 1.2, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      animate() {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        for (const f of this.fireflies) {
+          f.x += f.vx;
+          f.y += f.vy;
+          f.phase += 0.025;
+          if (f.y < -10) f.y = this.height + 10;
+          if (f.x < -10) f.x = this.width + 10;
+          if (f.x > this.width + 10) f.x = -10;
+
+          const glow = 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(f.phase));
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.warm
+            ? `rgba(234, 184, 117, ${glow})`
+            : `rgba(246, 180, 190, ${glow})`;
+          ctx.fill();
+        }
+
+        for (let i = this.hearts.length - 1; i >= 0; i -= 1) {
+          const h = this.hearts[i];
+          h.sway += 0.04;
+          h.x += h.vx + Math.sin(h.sway) * 0.45;
+          h.y += h.vy;
+          if (h.y > this.height * 0.78) {
+            h.alpha -= 0.015;
+          }
+          if (h.alpha <= 0 || h.y > this.height + 30) {
+            this.hearts.splice(i, 1);
+            continue;
+          }
+          this.drawHeartShape(h.x, h.y, h.size, h.color, h.alpha);
+        }
+
+        window.requestAnimationFrame(() => this.animate());
+      }
+    }
+
+    // =========================================================================
+    // ESTADO Y FLUJO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      currentStage: 1,
+      unlockedStage: 1,
+      envelopeOpened: false,
+      revealedParagraphs: 1,
+      litStarsCount: 0,
+      starMessagesByIndex: {},
+      selectedVouchers: new Set(),
+      lastYesMessageWithEmojis: ""
+    };
+
+    const sound = new GentleSoundEngine();
+    const sky = new SkyCanvas(document.getElementById("sky-canvas"));
+
+    // Referencias DOM
+    const topBar = document.getElementById("top-bar");
+    const stepDots = Array.from(document.querySelectorAll(".step-dot"));
+    const audioToggleBtn = document.getElementById("audio-toggle");
+    const audioIcon = document.getElementById("audio-icon");
+    const audioLabel = document.getElementById("audio-label");
+
+    const envelopeScene = document.getElementById("envelope-scene");
+    const waxSealBtn = document.getElementById("wax-seal-btn");
+
+    const letterBody = document.getElementById("letter-body");
+    const letterSignature = document.getElementById("letter-signature");
+    const letterNextBtn = document.getElementById("letter-next-btn");
+    const toConstellationBtn = document.getElementById("to-constellation-btn");
+
+    const constellationBox = document.getElementById("constellation-box");
+    const starCounter = document.getElementById("star-counter");
+    const starMessageCard = document.getElementById("star-message-card");
+    const heartOutline = document.getElementById("heart-outline");
+    const toVouchersBtn = document.getElementById("to-vouchers-btn");
+
+    const voucherList = document.getElementById("voucher-list");
+    const customVoucherCard = document.getElementById("custom-voucher-card");
+    const customVoucherInput = document.getElementById("custom-voucher-input");
+    const customVoucherStamp = document.getElementById("custom-voucher-stamp");
+    const customVoucherClear = document.getElementById("custom-voucher-clear");
+    const peaceBox = document.getElementById("peace-box");
+    const peaceYesBtn = document.getElementById("peace-yes-btn");
+    const peaceTimeBtn = document.getElementById("peace-time-btn");
+    const finalYesCard = document.getElementById("final-yes-card");
+    const finalTimeCard = document.getElementById("final-time-card");
+    const chosenSummary = document.getElementById("chosen-summary");
+    const whatsappYesLink = document.getElementById("whatsapp-yes-link");
+    const copyYesMsgBtn = document.getElementById("copy-yes-msg-btn");
+    const whatsappTimeLink = document.getElementById("whatsapp-time-link");
+    const switchToYesBtn = document.getElementById("switch-to-yes-btn");
+
+    function isMobileDevice() {
+      if (navigator.userAgentData && typeof navigator.userAgentData.mobile === "boolean") {
+        return navigator.userAgentData.mobile;
+      }
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+    }
+
+    function buildWhatsAppUrl(messageText) {
+      const cleanNumber = (CONFIG.whatsappNumero || "").replace(/\D/g, "");
+      const encoded = encodeURIComponent(messageText);
+      return cleanNumber
+        ? `https://api.whatsapp.com/send?phone=${cleanNumber}&text=${encoded}`
+        : `https://api.whatsapp.com/send?text=${encoded}`;
+    }
+
+    function updateStepIndicators() {
+      stepDots.forEach((dot) => {
+        const step = Number(dot.dataset.step);
+        dot.classList.toggle("active", step === state.currentStage);
+        dot.classList.toggle("unlocked", step <= state.unlockedStage);
+      });
+    }
+
+    function goToStage(stageNum) {
+      state.currentStage = stageNum;
+      state.unlockedStage = Math.max(state.unlockedStage, stageNum);
+
+      document.querySelectorAll(".stage").forEach((el, idx) => {
+        el.classList.toggle("active", idx + 1 === stageNum);
+      });
+
+      if (stageNum >= 2) {
+        topBar.classList.add("visible");
+      } else {
+        topBar.classList.remove("visible");
+      }
+
+      updateStepIndicators();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function populateTexts() {
+      document.getElementById("envelope-whisper").textContent = CONFIG.sobre.susurroSuperior;
+      document.getElementById("envelope-preview-title").textContent = CONFIG.sobre.tituloPreview;
+      document.getElementById("envelope-preview-sub").textContent = CONFIG.sobre.subtituloPreview;
+      document.getElementById("envelope-hint").textContent = CONFIG.sobre.indicacion;
+
+      document.getElementById("letter-salutation").textContent = CONFIG.carta.saludo;
+      document.getElementById("letter-signature").textContent = CONFIG.carta.firma;
+      letterNextBtn.textContent = CONFIG.carta.botonSeguir;
+      toConstellationBtn.textContent = CONFIG.carta.botonFinal;
+
+      letterBody.innerHTML = "";
+      CONFIG.carta.parrafos.forEach((texto, idx) => {
+        const p = document.createElement("p");
+        p.className = "letter-paragraph" + (idx === 0 ? " revealed" : "");
+        p.textContent = texto;
+        letterBody.appendChild(p);
+      });
+
+      document.getElementById("constellation-title").textContent = CONFIG.constelacion.titulo;
+      document.getElementById("constellation-subtitle").textContent = CONFIG.constelacion.subtitulo;
+      toVouchersBtn.textContent = CONFIG.constelacion.botonSiguiente;
+
+      document.getElementById("vouchers-title").textContent = CONFIG.vales.titulo;
+      document.getElementById("vouchers-subtitle").textContent = CONFIG.vales.subtitulo;
+      document.getElementById("custom-voucher-label").textContent = CONFIG.vales.valePersonalizadoTitulo;
+      document.getElementById("custom-voucher-desc").textContent = CONFIG.vales.valePersonalizadoDesc;
+      customVoucherInput.placeholder = CONFIG.vales.valePersonalizadoPlaceholder;
+      document.getElementById("peace-question").textContent = CONFIG.vales.preguntaFinal;
+      peaceYesBtn.textContent = CONFIG.vales.botonSi;
+      peaceTimeBtn.textContent = CONFIG.vales.botonTiempo;
+      document.getElementById("final-yes-title").textContent = CONFIG.vales.respuestaSiTitulo;
+      document.getElementById("final-yes-text").textContent = CONFIG.vales.respuestaSiTexto;
+      document.getElementById("final-time-title").textContent = CONFIG.vales.respuestaTiempoTitulo;
+      document.getElementById("final-time-text").textContent = CONFIG.vales.respuestaTiempoTexto;
+    }
+
+    // ---- Etapa 1: Abrir sobre ----
+    function openEnvelope() {
+      if (state.envelopeOpened) {
+        goToStage(2);
+        return;
+      }
+      state.envelopeOpened = true;
+      envelopeScene.classList.add("opening");
+      sound.startMusic();
+      sound.playTone(523.25, 1.3, 0.04, "triangle");
+
+      window.setTimeout(() => {
+        goToStage(2);
+      }, 980);
+    }
+
+    // ---- Etapa 2: Carta progresiva ----
+    function revealNextParagraph() {
+      const paragraphs = Array.from(letterBody.querySelectorAll(".letter-paragraph"));
+      if (state.revealedParagraphs < paragraphs.length) {
+        paragraphs[state.revealedParagraphs].classList.add("revealed");
+        state.revealedParagraphs += 1;
+        sound.playTone(440 + state.revealedParagraphs * 55, 0.9, 0.025, "sine");
+      }
+
+      if (state.revealedParagraphs >= paragraphs.length) {
+        letterSignature.classList.add("revealed");
+        letterNextBtn.classList.add("hidden");
+        toConstellationBtn.classList.remove("hidden");
+      }
+    }
+
+    // ---- Etapa 3: Constelación ----
+    function spawnSparks(xPct, yPct) {
+      for (let i = 0; i < 6; i += 1) {
+        const spark = document.createElement("span");
+        spark.className = "star-spark";
+        const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+        const dist = 16 + Math.random() * 14;
+        spark.style.left = `${xPct}%`;
+        spark.style.top = `${yPct}%`;
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        constellationBox.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 680);
+      }
+    }
+
+    function showStarMessage(orderNum, text) {
+      starMessageCard.classList.remove("empty");
+      starMessageCard.textContent = `${orderNum}/6 — ${text}`;
+    }
+
+    function buildConstellation() {
+      STAR_COORDS.forEach((coord, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-node";
+        btn.style.left = `${coord.x}%`;
+        btn.style.top = `${coord.y}%`;
+        btn.dataset.starIdx = String(idx);
+        btn.setAttribute("aria-label", `Estrellita ${idx + 1}`);
+        btn.innerHTML = `<span class="star-core"></span>`;
+
+        btn.addEventListener("click", () => handleStarTap(idx, btn, coord));
+        constellationBox.appendChild(btn);
+      });
+    }
+
+    function handleStarTap(idx, btn, coord) {
+      document.querySelectorAll(".star-node.selected").forEach((n) => n.classList.remove("selected"));
+      btn.classList.add("selected");
+
+      // Si ya fue encendida, permite releer su frase sin incrementar el conteo
+      if (state.starMessagesByIndex[idx]) {
+        const saved = state.starMessagesByIndex[idx];
+        showStarMessage(saved.order, saved.text);
+        sound.playChime(saved.order - 1);
+        return;
+      }
+
+      const orderIndex = state.litStarsCount;
+      const orderNum = orderIndex + 1;
+      const phrase = CONFIG.constelacion.frases[orderIndex];
+
+      state.litStarsCount = orderNum;
+      state.starMessagesByIndex[idx] = { order: orderNum, text: phrase };
+
+      btn.classList.add("lit");
+      spawnSparks(coord.x, coord.y);
+      sound.playChime(orderIndex);
+      showStarMessage(orderNum, phrase);
+      starCounter.textContent = `✨ ${orderNum} / 6 estrellitas`;
+
+      // Conectar segmentos adyacentes ya iluminados
+      const prevIdx = (idx + 5) % 6;
+      const nextIdx = (idx + 1) % 6;
+      if (state.starMessagesByIndex[prevIdx]) {
+        const segPrev = constellationBox.querySelector(`.constellation-line[data-seg="${prevIdx}"]`);
+        if (segPrev) segPrev.classList.add("drawn");
+      }
+      if (state.starMessagesByIndex[nextIdx]) {
+        const segCurr = constellationBox.querySelector(`.constellation-line[data-seg="${idx}"]`);
+        if (segCurr) segCurr.classList.add("drawn");
+      }
+
+      if (orderNum === 6) {
+        heartOutline.classList.add("complete");
+        starCounter.textContent = "💖 ¡6 / 6! Corazón completo";
+        toVouchersBtn.classList.remove("hidden");
+        sound.playCelebration();
+      }
+    }
+
+    // ---- Etapa 4: Cuponera y Cierre ----
+    function buildVouchers() {
+      voucherList.innerHTML = "";
+      CONFIG.vales.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "voucher-ticket";
+        btn.dataset.voucherId = item.id;
+        btn.setAttribute("aria-pressed", "false");
+        btn.innerHTML = `
+          <div class="voucher-icon" aria-hidden="true">${item.icono}</div>
+          <div class="voucher-text">
+            <div class="voucher-title">${item.titulo}</div>
+            <div class="voucher-desc">${item.descripcion}</div>
+          </div>
+          <span class="voucher-stamp">ELEGIR</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          const isSelected = state.selectedVouchers.has(item.id);
+          if (isSelected) {
+            state.selectedVouchers.delete(item.id);
+            btn.classList.remove("selected");
+            btn.setAttribute("aria-pressed", "false");
+            btn.querySelector(".voucher-stamp").textContent = "ELEGIR";
+          } else {
+            state.selectedVouchers.add(item.id);
+            btn.classList.add("selected");
+            btn.setAttribute("aria-pressed", "true");
+            btn.querySelector(".voucher-stamp").textContent = "✓ ELEGIDO";
+            sound.playTone(659.25, 0.7, 0.03, "triangle");
+          }
+          refreshFinalYesSummary();
+        });
+
+        voucherList.appendChild(btn);
+      });
+    }
+
+    function getChosenVoucherTitles(includeIcons = true) {
+      const titles = CONFIG.vales.items
+        .filter((item) => state.selectedVouchers.has(item.id))
+        .map((item) => (includeIcons ? `${item.icono} ${item.titulo}` : item.titulo));
+
+      const customVal = (customVoucherInput.value || "").trim();
+      if (customVal.length > 0) {
+        titles.push(includeIcons ? `✨ ${customVal}` : customVal);
+      }
+
+      return titles;
+    }
+
+    function syncCustomVoucherUI() {
+      const hasCustom = (customVoucherInput.value || "").trim().length > 0;
+      customVoucherCard.classList.toggle("selected", hasCustom);
+      customVoucherStamp.textContent = hasCustom ? "✓ INCLUIDO" : "OPCIONAL";
+      customVoucherClear.classList.toggle("hidden", !hasCustom);
+      refreshFinalYesSummary();
+    }
+
+    function refreshFinalYesSummary() {
+      const chosenEmoji = getChosenVoucherTitles(true);
+      const chosenPlain = getChosenVoucherTitles(false);
+
+      chosenSummary.innerHTML = "";
+      const summaryHeading = document.createElement("strong");
+      const summaryList = document.createElement("ul");
+
+      if (chosenEmoji.length === 0) {
+        summaryHeading.textContent = "Vales guardados para ti:";
+        const li = document.createElement("li");
+        li.textContent = "Todos los vales disponibles para cuando quieras ✨";
+        summaryList.appendChild(li);
+      } else {
+        summaryHeading.textContent = "Elegiste canjear conmigo:";
+        chosenEmoji.forEach((title) => {
+          const li = document.createElement("li");
+          li.textContent = title;
+          summaryList.appendChild(li);
+        });
+      }
+
+      chosenSummary.appendChild(summaryHeading);
+      chosenSummary.appendChild(summaryList);
+
+      const voucherTextEmoji = chosenEmoji.length > 0
+        ? `Y quiero canjear:\n${chosenEmoji.map((t) => `- ${t}`).join("\n")}`
+        : "Y me guardo todos los vales para cuando nos veamos ✨.";
+      const voucherTextPlain = chosenPlain.length > 0
+        ? `Y quiero canjear:\n${chosenPlain.map((t) => `- ${t}`).join("\n")}`
+        : "Y me guardo todos los vales para cuando nos veamos.";
+
+      const msgYesWithEmojis = `Ya vi tu sorpresita 🤎 También te extrañé hoy, hablemos tranquilos.\n\n${voucherTextEmoji}`;
+      const msgYesPlain = `¡Ya vi tu sorpresita! También te extrañé hoy, hablemos tranquilos.\n\n${voucherTextPlain}`;
+
+      state.lastYesMessageWithEmojis = msgYesWithEmojis;
+      whatsappYesLink.href = buildWhatsAppUrl(isMobileDevice() ? msgYesWithEmojis : msgYesPlain);
+    }
+
+    function showYesOutcome() {
+      refreshFinalYesSummary();
+      peaceBox.classList.add("hidden");
+      finalTimeCard.classList.remove("visible");
+      finalYesCard.classList.add("visible");
+      sky.burstHearts(30);
+      sound.playCelebration();
+    }
+
+    function showTimeOutcome() {
+      const msgTime = isMobileDevice()
+        ? "Ya leí tu sorpresita 🤎 Gracias por escribirme esto. Aún necesito un poquito de tiempo para estar tranquila, pero te quiero y luego hablamos."
+        : "¡Ya leí tu sorpresita! Gracias por escribirme esto. Aún necesito un poquito de tiempo para estar tranquila, pero te quiero y luego hablamos.";
+      whatsappTimeLink.href = buildWhatsAppUrl(msgTime);
+      peaceBox.classList.add("hidden");
+      finalYesCard.classList.remove("visible");
+      finalTimeCard.classList.add("visible");
+    }
+
+    async function copyYesMessage() {
+      const text = state.lastYesMessageWithEmojis;
+      if (!text) return;
+
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+        helper.remove();
+      }
+
+      if (copied) {
+        const originalText = "Copiar mensaje con emojis 📋";
+        copyYesMsgBtn.textContent = "¡Mensaje copiado! ✨";
+        window.setTimeout(() => {
+          copyYesMsgBtn.textContent = originalText;
+        }, 2000);
+      }
+    }
+
+    // ---- Eventos ----
+    waxSealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openEnvelope();
+    });
+
+    envelopeScene.addEventListener("click", openEnvelope);
+    envelopeScene.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    letterNextBtn.addEventListener("click", revealNextParagraph);
+    toConstellationBtn.addEventListener("click", () => goToStage(3));
+    toVouchersBtn.addEventListener("click", () => goToStage(4));
+
+    peaceYesBtn.addEventListener("click", showYesOutcome);
+    peaceTimeBtn.addEventListener("click", showTimeOutcome);
+    switchToYesBtn.addEventListener("click", showYesOutcome);
+    copyYesMsgBtn.addEventListener("click", copyYesMessage);
+    customVoucherInput.addEventListener("input", syncCustomVoucherUI);
+    customVoucherClear.addEventListener("click", () => {
+      customVoucherInput.value = "";
+      syncCustomVoucherUI();
+      customVoucherInput.focus();
+    });
+
+    stepDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const targetStep = Number(dot.dataset.step);
+        if (targetStep <= state.unlockedStage) {
+          goToStage(targetStep);
+        }
+      });
+    });
+
+    audioToggleBtn.addEventListener("click", () => {
+      const isPlaying = sound.toggle();
+      audioIcon.textContent = isPlaying ? "🎵" : "🔇";
+      audioLabel.textContent = isPlaying ? "Melodía" : "Silencio";
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!sound.ctx) return;
+      if (document.hidden) {
+        sound.ctx.suspend().catch(() => { });
+      } else if (sound.enabled && state.envelopeOpened) {
+        sound.ctx.resume().catch(() => { });
+      }
+    });
+
+    // Inicialización
+    populateTexts();
+    buildConstellation();
+    buildVouchers();
+    refreshFinalYesSummary();
+    updateStepIndicators();
+  </script>
+</body>
+
+</html>
